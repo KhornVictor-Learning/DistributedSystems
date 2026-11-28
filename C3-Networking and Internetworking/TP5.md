@@ -78,9 +78,18 @@ flowchart LR
 * **Enterprise API Gateway (e.g., AWS API Gateway / Nginx)**: Mobile banking apps send HTTPS/REST JSON requests to a bank's public API Gateway, which authenticates the user and translates those requests into internal binary microservice calls behind the firewall.
 
 ### 🌐 Browser Photos & Diagrams
-* Gateway firewall schematic: [Gateway_firewall.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Gateway_firewall.svg)
-* Dual-router DMZ / Bastion gateway diagram (matches Slide 22): [DMZ_network_diagram_2_firewall.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:DMZ_network_diagram_2_firewall.svg)
-* Real enterprise router hardware (serving as an edge gateway): [Router_Cisco_1900_series.jpg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Router_Cisco_1900_series.jpg)
+
+**Gateway firewall schematic** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gateway_firewall.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Gateway_firewall.svg/960px-Gateway_firewall.svg.png" alt="Gateway firewall schematic" width="600" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Dual-router DMZ / Bastion gateway diagram (matches Slide 22)** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DMZ_network_diagram_2_firewall.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/DMZ_network_diagram_2_firewall.svg/960px-DMZ_network_diagram_2_firewall.svg.png" alt="Dual-router DMZ Bastion gateway diagram" width="600" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Real enterprise router hardware (serving as an edge gateway)** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Router_Cisco_1900_series.jpg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Router_Cisco_1900_series.jpg/960px-Router_Cisco_1900_series.jpg" alt="Cisco 1900 series router hardware" width="550" style="border-radius: 6px;" />
 
 ---
 
@@ -152,11 +161,26 @@ flowchart TD
   4. The server authenticates the handshake using a **Digital Signature (4)** computed over a **Cryptographic Hash (3)** (SHA-256) of the handshake transcript.
 
 ### 🌐 Browser Photos & Diagrams
-* Symmetric encryption diagram: [Symmetric-key_cryptography.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Symmetric-key_cryptography.svg)
-* Asymmetric / Public-key encryption diagram: [Public_key_encryption.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Public_key_encryption.svg)
-* Cryptographic hash function diagram: [Cryptographic_Hash_Function.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Cryptographic_Hash_Function.svg)
-* Digital signature signing/verifying diagram: [Public_key_signing.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Public_key_signing.svg)
-* PKI / Certificate Authority architecture: [Public-Key-Infrastructure.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Public-Key-Infrastructure.svg)
+
+**1. Symmetric encryption diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Symmetric-key_cryptography.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Symmetric-key_cryptography.svg/960px-Symmetric-key_cryptography.svg.png" alt="Symmetric-key cryptography diagram" width="480" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**2. Asymmetric / Public-key encryption diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Public_key_encryption.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Public_key_encryption.svg/960px-Public_key_encryption.svg.png" alt="Public-key encryption diagram" width="520" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**3. Cryptographic hash function diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cryptographic_Hash_Function.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Cryptographic_Hash_Function.svg/960px-Cryptographic_Hash_Function.svg.png" alt="Cryptographic hash function diagram" width="600" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**4. Digital signature signing and verification diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Public_key_signing.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Public_key_signing.svg/960px-Public_key_signing.svg.png" alt="Digital signature signing and verification diagram" width="540" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**5. PKI / Certificate Authority architecture** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Public-Key-Infrastructure.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Public-Key-Infrastructure.svg/960px-Public-Key-Infrastructure.svg.png" alt="Public Key Infrastructure (PKI) architecture diagram" width="650" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
 
 ---
 
@@ -204,8 +228,14 @@ flowchart LR
 * On your home Wi-Fi, your laptop might have `192.168.1.10` and your phone `192.168.1.11`. Your friend across town **also** has `192.168.1.10` on their laptop! Neither interferes with the other because those private IPs remain inside each local LAN. When you browse YouTube, your router uses **NAT** to swap `192.168.1.10` with the single **public IP** assigned by your ISP (e.g., `175.100.20.14`) and maps ports so replies return to the right device.
 
 ### 🌐 Browser Photos & Diagrams
-* NAT Private-to-Public translation diagram: [NAT_Concept-en.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:NAT_Concept-en.svg)
-* Private LAN to Internet NAT schema: [Internet-images-nat-schema.png (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Internet-images-nat-schema.png)
+
+**NAT Private-to-Public translation diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NAT_Concept-en.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/NAT_Concept-en.svg/960px-NAT_Concept-en.svg.png" alt="NAT private-to-public IP translation diagram" width="600" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Private LAN to Internet NAT schema** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Internet-images-nat-schema.png))
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Internet-images-nat-schema.png" alt="Private LAN to Internet NAT schema" width="500" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
 
 ---
 
@@ -263,9 +293,18 @@ flowchart TD
 * **Managing a Cloud Linux Server from a Café**: If an administrator uses **Telnet** on public café Wi-Fi to log into a server, anyone on the same Wi-Fi running Wireshark can immediately read the root username and password. Using **SSH** (`ssh -i server-key.pem ubuntu@54.169.10.5`), the Wi-Fi carries only encrypted traffic and authentication relies on asymmetric cryptographic keys.
 
 ### 🌐 Browser Photos & Diagrams
-* SSH client-server architecture diagram: [SSH_diagram.png (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:SSH_diagram.png)
-* SSH encrypted tunneling diagram: [SSH-tunnel.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:SSH-tunnel.svg)
-* Wireshark packet analyzer screenshot (showing why unencrypted traffic is risky on a network): [Wireshark_3.6_screenshot.png (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Wireshark_3.6_screenshot.png)
+
+**SSH client-server architecture diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SSH_diagram.png))
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/SSH_diagram.png" alt="SSH client-server architecture diagram" width="650" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**SSH encrypted tunneling diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SSH-tunnel.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/SSH-tunnel.svg/960px-SSH-tunnel.svg.png" alt="SSH encrypted tunneling diagram" width="650" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Wireshark packet analyzer screenshot (showing why unencrypted Telnet traffic is risky)** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wireshark_3.6_screenshot.png))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Wireshark_3.6_screenshot.png/960px-Wireshark_3.6_screenshot.png" alt="Wireshark packet capture screenshot" width="700" style="border-radius: 6px;" />
 
 ---
 
@@ -328,8 +367,14 @@ flowchart LR
 * **Remote University / Enterprise Intranet Access**: A staff member working from a hotel in Siem Reap needs access to an internal university finance/database server (`10.20.1.50`) that is blocked from the public Internet by the firewall. Using **WireGuard / OpenVPN / Cisco AnyConnect**, they establish a cryptographically protected tunnel to the campus firewall—gaining full internal access just like sitting on campus, while hotel Wi-Fi sniffers see only encrypted packets.
 
 ### 🌐 Browser Photos & Diagrams
-* IPsec ESP Tunnel vs. Transport Mode encapsulation diagram: [Ipsec-esp-tunnel-and-transport.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Ipsec-esp-tunnel-and-transport.svg)
-* IPsec VPN tunnel lifecycle diagram: [IPSec_VPN-en.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:IPSec_VPN-en.svg)
+
+**IPsec ESP Tunnel vs. Transport Mode encapsulation diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ipsec-esp-tunnel-and-transport.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ipsec-esp-tunnel-and-transport.svg/960px-Ipsec-esp-tunnel-and-transport.svg.png" alt="IPsec ESP tunnel and transport mode diagram" width="700" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**IPsec VPN tunnel lifecycle diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IPSec_VPN-en.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/IPSec_VPN-en.svg/960px-IPSec_VPN-en.svg.png" alt="IPsec VPN tunnel lifecycle diagram" width="620" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
 
 ---
 
@@ -373,8 +418,14 @@ flowchart TD
 * **The Global Postal System Analogy**: Your neighborhood post office doesn't memorize every house street address in Paris or Tokyo. A letter addressed abroad simply goes to the Central Hub (**Default Route**). International hubs sort strictly by **Country and City Postal Code Prefix** (**CIDR Aggregation + BGP**), and only the final local carrier looks up the exact house number (**Local Subnet + ARP**).
 
 ### 🌐 Browser Photos & Diagrams
-* Autonomous Systems & BGP routing topology: [AS-BGP.png (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:AS-BGP.png)
-* Real core/service-provider router hardware: [Cisco7600seriesrouter.jpg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Cisco7600seriesrouter.jpg)
+
+**Autonomous Systems & BGP routing topology** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AS-BGP.png))
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/AS-BGP.png" alt="Autonomous Systems and BGP routing topology" width="650" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Real core/service-provider router hardware** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cisco7600seriesrouter.jpg))
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Cisco7600seriesrouter.jpg" alt="Cisco 7600 series core router hardware" width="500" style="border-radius: 6px;" />
 
 ---
 
@@ -424,9 +475,18 @@ flowchart TD
 * **University Computer Lab Switch**: In a lab with 40 PCs and 1 printer connected to a 48-port switch, when PC #3 (Port 3) prints a document to the Printer (Port 45), the switch delivers frames **only between Port 3 and Port 45**. Meanwhile, PC #10 and PC #11 can transfer gigabytes of data simultaneously at full 1 Gbps without any collisions or eavesdropping between unrelated ports.
 
 ### 🌐 Browser Photos & Diagrams
-* MAC Address Table & ARP diagram: [MAC_Table.PNG (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:MAC_Table.PNG)
-* Real photo of Ethernet switches connected with network cables: [Network_switches.jpg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Network_switches.jpg)
-* Real enterprise switch hardware photo: [Smartswitch6000.jpg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Smartswitch6000.jpg)
+
+**MAC Address Table & ARP diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MAC_Table.PNG))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/MAC_Table.PNG/960px-MAC_Table.PNG" alt="Ethernet switch MAC address table and ARP table diagram" width="700" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Real photo of Ethernet switches connected with network cables** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Network_switches.jpg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Network_switches.jpg/960px-Network_switches.jpg" alt="Rack-mounted Ethernet switches with patch cables" width="650" style="border-radius: 6px;" />
+
+**Real enterprise switch hardware photo** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Smartswitch6000.jpg))
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Smartswitch6000.jpg" alt="Enterprise SmartSwitch 6000 hardware" width="450" style="border-radius: 6px;" />
 
 ---
 
@@ -479,7 +539,10 @@ flowchart TD
 * **International Phone Number Allocation**: Just as the ITU assigns country codes (`+855` for Cambodia) → national regulators assign carrier prefixes (`012`, `010`) → telecoms assign unique customer numbers, **IANA** allocates blocks to **APNIC**, APNIC allocates blocks to Cambodian ISPs, and the ISP assigns a unique public IP to your router; locally, **DHCP + Gratuitous ARP** guarantees your phone and laptop never claim the same LAN IP.
 
 ### 🌐 Browser Photos & Diagrams
-* World map of the 5 Regional Internet Registries (RIRs): [Regional_Internet_Registries_world_map.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Regional_Internet_Registries_world_map.svg)
+
+**World map of the 5 Regional Internet Registries (RIRs)** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Regional_Internet_Registries_world_map.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Regional_Internet_Registries_world_map.svg/960px-Regional_Internet_Registries_world_map.svg.png" alt="Regional Internet Registries world map" width="700" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
 
 ---
 
@@ -547,8 +610,14 @@ flowchart LR
   * A 100 MB ($800\text{ Mb}$) project video over a `20 Mbps` uplink takes $0.05\text{ s} + \frac{800\text{ Mb}}{20\text{ Mbps}} = 40.05\text{ seconds}$—dominated by **transfer rate**.
 
 ### 🌐 Browser Photos & Diagrams
-* Breakdown of transmission, propagation, queuing, and processing delays: [Network delay (Wikipedia)](https://en.wikipedia.org/wiki/Network_delay)
-* Signal propagation delay timing diagram: [Propagation_delay_timing_diagram.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Propagation_delay_timing_diagram.svg)
+
+**Breakdown of transmission, propagation, queuing, and processing delays** ([Wikipedia — Network delay](https://en.wikipedia.org/wiki/Network_delay) / [File page](https://en.wikipedia.org/wiki/File:Graphical_Description_of_Network_Delay.png))
+
+<img src="https://upload.wikimedia.org/wikipedia/en/3/32/Graphical_Description_of_Network_Delay.png" alt="Graphical description of network delay (processing, queuing, transmission, propagation)" width="520" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Signal-level propagation delay timing diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Propagation_delay_timing_diagram.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Propagation_delay_timing_diagram.svg/960px-Propagation_delay_timing_diagram.svg.png" alt="Signal propagation delay timing diagram" width="420" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
 
 ---
 
@@ -608,10 +677,22 @@ flowchart TD
 3. **Denial of Service (DoS / DDoS)**: The **2016 Mirai Botnet attack on Dyn DNS**, where hijacked IoT cameras flooded Dyn's DNS servers and temporarily knocked major services (Twitter, Netflix, GitHub) offline.
 
 ### 🌐 Browser Photos & Diagrams
-* Man-in-the-Middle attack diagram: [Man_in_the_middle_attack.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Man_in_the_middle_attack.svg)
-* TCP SYN Flood diagram: [Tcp_synflood.png (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Tcp_synflood.png)
-* Distributed Denial of Service (DDoS) architecture diagram: [Stachledraht_DDos_Attack.svg (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Stachledraht_DDos_Attack.svg)
-* DDoS traffic overload schematic: [Ddos-attack-ex.png (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Ddos-attack-ex.png)
+
+**Man-in-the-Middle attack diagram (communication channel threat)** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Man_in_the_middle_attack.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Man_in_the_middle_attack.svg/960px-Man_in_the_middle_attack.svg.png" alt="Man-in-the-Middle attack diagram" width="650" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**TCP SYN Flood diagram (Denial of Service — protocol resource exhaustion)** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tcp_synflood.png))
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/94/Tcp_synflood.png" alt="TCP SYN Flood attack diagram" width="520" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**Distributed Denial of Service (DDoS) architecture diagram** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stachledraht_DDos_Attack.svg))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Stachledraht_DDos_Attack.svg/960px-Stachledraht_DDos_Attack.svg.png" alt="DDoS Stacheldraht botnet attack diagram" width="450" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
+
+**DDoS traffic overload schematic** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ddos-attack-ex.png))
+
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Ddos-attack-ex.png/960px-Ddos-attack-ex.png" alt="DDoS traffic overload schematic" width="650" style="background-color: #ffffff; padding: 8px; border-radius: 6px;" />
 
 ---
 
