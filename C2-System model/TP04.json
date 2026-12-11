@@ -1,0 +1,156 @@
+{
+  "id": "TP04",
+  "code": "TP04",
+  "tpNumber": 4,
+  "title": "Chapter 2: System Models — TP 04 Lab Report",
+  "subtitle": "",
+  "chapter": "Chapter 2 — System Models (TP04)",
+  "chapterDir": "C2-System model",
+  "sourceMd": "C2-System model/StudyGuide.md",
+  "jsonPath": "C2-System model/TP04.json",
+  "metadata": {
+    "Course": "Distributed Systems (I4-GIC-A / I4-GIC-S1)",
+    "Institution": "Institute of Technology of Cambodia (ITC / Techno)",
+    "Topic": "Chapter 2 — System Models (TP04)",
+    "Primary Source": "C2-System model/StudyGuide.md & TP04.pdf",
+    "Reference": "Coulouris et al., *Distributed Systems: Concepts and Design (5th Ed.)*, Chapter 2"
+  },
+  "tableOfContents": [
+    {
+      "number": 1,
+      "title": "Question 1: Comparison – Centralized, Decentralized, and Distributed systems.",
+      "anchor": "question-1-comparison--centralized-decentralized-and-distributed-systems"
+    },
+    {
+      "number": 2,
+      "title": "Question 2: Problems with direct coupling in remote invocation & advantages of space/time uncoupling.",
+      "anchor": "question-2-problems-with-direct-coupling-in-remote-invocation--advantages-of-spacetime-uncoupling"
+    },
+    {
+      "number": 3,
+      "title": "Question 3: Client-server architecture of major Internet applications (Web, Email, Netnews).",
+      "anchor": "question-3-client-server-architecture-of-major-internet-applications-web-email-netnews"
+    },
+    {
+      "number": 4,
+      "title": "Question 4: Concurrency in Search Engines: Index Queries vs. Web Crawlers.",
+      "anchor": "question-4-concurrency-in-search-engines-index-queries-vs-web-crawlers"
+    },
+    {
+      "number": 5,
+      "title": "Question 5: P2P Desktop Computers: Availability, Security, and Replication.",
+      "anchor": "question-5-p2p-desktop-computers-availability-security-and-replication"
+    },
+    {
+      "number": 6,
+      "title": "Question 6: Local resources vulnerable to untrusted mobile code.",
+      "anchor": "question-6-local-resources-vulnerable-to-untrusted-mobile-code"
+    },
+    {
+      "number": 7,
+      "title": "Question 7: Why is setting a guaranteed response time bound generally impossible for a simple server?",
+      "anchor": "question-7-why-is-setting-a-guaranteed-response-time-bound-generally-impossible-for-a-simple-server"
+    },
+    {
+      "number": 8,
+      "title": "Question 8: Why NTP gives no guaranteed bound for clock differences.",
+      "anchor": "question-8-why-ntp-gives-no-guaranteed-bound-for-clock-differences"
+    },
+    {
+      "number": 9,
+      "title": "Question 9: Security threats on the Internet (Processes, Channels, DoS).",
+      "anchor": "question-9-security-threats-on-the-internet-processes-channels-dos"
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "title": "Comparison – Centralized, Decentralized, and Distributed systems.",
+      "heading": "Question 1: Comparison – Centralized, Decentralized, and Distributed systems.",
+      "anchor": "question-1-comparison--centralized-decentralized-and-distributed-systems",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\n1. **Centralized System**:\n   - *Definition*: A single central node manages all data, computing, and administrative decisions.\n   - *Architecture*: Star topology; all client nodes connect directly to the central hub.\n   - *Pros*: Simple data consistency, straightforward security enforcement, easy administration.\n   - *Cons & Limitations*: Single point of failure; hard hardware scalability bottleneck; vulnerable to network link failures to the hub.\n   - *Example*: Legacy IBM Mainframe system.\n2. **Decentralized System**:\n   - *Definition*: Control is partitioned among several central hubs/coordinators, each managing its local cluster of nodes.\n   - *Architecture*: Hierarchical or federated tree topology.\n   - *Pros*: Better local fault tolerance; reduced bottleneck at top level; handles regional traffic efficiently.\n   - *Cons & Limitations*: Coordination between regional hubs is complex; failure of a hub isolates its entire sub-network.\n   - *Example*: The Domain Name System (DNS) or cellular telecom infrastructure.\n3. **Distributed System**:\n   - *Definition*: Autonomous nodes communicate solely by message passing without any centralized coordinator.\n   - *Architecture*: Mesh network where any node can communicate with any reachable peer.\n   - *Pros*: Extreme fault tolerance, limitless horizontal scalability, no single point of failure.\n   - *Cons & Limitations*: Extreme algorithmic complexity (consensus, clock synchronization, concurrency control); high network communication overhead.\n   - *Example*: Apache Cassandra distributed database, BitTorrent network."
+    },
+    {
+      "number": 2,
+      "title": "Problems with direct coupling in remote invocation & advantages of space/time uncoupling.",
+      "heading": "Question 2: Problems with direct coupling in remote invocation & advantages of space/time uncoupling.",
+      "anchor": "question-2-problems-with-direct-coupling-in-remote-invocation--advantages-of-spacetime-uncoupling",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\n1. **Problems in Direct Coupling (Remote Invocation / RPC / RMI)**:\n   - **Space Coupling**: The client must explicitly know the network IP address, port number, and interface signature of the target server. If the server migrates or changes port, clients break unless reconfiguration occurs.\n   - **Time Coupling**: Both sender and receiver must be active, running, and reachable at the exact moment of communication. If the server is offline or experiencing network downtime, the client's invocation fails or blocks indefinitely.\n   - **Rigid Synchronization**: Direct RPCs typically block the client thread waiting for a response, wasting compute resources and cascading delays across microservices.\n2. **Advantages of Space and Time Uncoupling (Indirect Communication)**:\n   - **Dynamic Scalability**: Senders publish messages without caring how many receivers exist (1, 100, or 0). Receivers can be dynamically added or removed without reconfiguring senders.\n   - **Tolerance of Intermittent Connectivity**: Messages persist in intermediate queues or topic logs (e.g., Kafka). Nodes can go offline, reboot, or undergo maintenance without losing messages.\n   - **Asynchronous Execution**: Senders proceed immediately after handing messages to local buffers, eliminating synchronous latency bottlenecks."
+    },
+    {
+      "number": 3,
+      "title": "Client-server architecture of major Internet applications (Web, Email, Netnews).",
+      "heading": "Question 3: Client-server architecture of major Internet applications (Web, Email, Netnews).",
+      "anchor": "question-3-client-server-architecture-of-major-internet-applications-web-email-netnews",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\n1. **The World Wide Web (HTTP)**:\n   - *Client*: Web browsers (Chrome, Firefox) parsing HTML/CSS/JS and issuing HTTP/HTTPS requests.\n   - *Server*: Web servers (Nginx, Apache) listening on port 80/443, retrieving files or routing requests to application logic.\n   - *Protocol*: Stateless request-reply over TCP.\n2. **Electronic Mail (SMTP, IMAP, POP3)**:\n   - *Client*: Mail User Agent (MUA, e.g., Thunderbird, Outlook, Apple Mail).\n   - *Server*: Mail Transfer Agent (MTA, e.g., Postfix) and Mail Delivery Agent (MDA, e.g., Dovecot).\n   - *Architecture*: A client uses **SMTP** (port 25/587) to send mail to its outgoing server. The outgoing server acts as a client to forward mail via SMTP to the recipient's domain MTA. The recipient uses **IMAP** (port 993) or **POP3** (port 995) to retrieve stored messages from their mailbox server.\n3. **Netnews (Usenet / NNTP)**:\n   - *Client*: Newsreaders connecting via Network News Transfer Protocol (**NNTP**, port 119/563).\n   - *Architecture*: Federated client-server with peer-to-peer flooding. Users post articles to their local news server. News servers flood newly received articles to neighboring news servers using a flood-fill algorithm, ensuring all servers synchronize newsgroup feeds."
+    },
+    {
+      "number": 4,
+      "title": "Concurrency in Search Engines: Index Queries vs. Web Crawlers.",
+      "heading": "Question 4: Concurrency in Search Engines: Index Queries vs. Web Crawlers.",
+      "anchor": "question-4-concurrency-in-search-engines-index-queries-vs-web-crawlers",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\n- **Architecture**:\n  A search engine concurrently executes two major tasks:\n  1. *User Query Serving*: Millions of user queries reading search indexes to retrieve matching web results (read-heavy, low-latency requirement $< 100 \\text{ ms}$).\n  2. *Web Crawling & Index Building*: Background crawler spiders downloading web pages and updating inverted indexes (write-heavy, batch processing).\n- **Synchronization Requirements**:\n  1. **Readers-Writers Concurrency Control**:\n     - Direct in-place modification of active index structures will corrupt search results for concurrent user queries.\n     - Standard locks (Mutex) are unusable because blocking user queries during massive multi-gigabyte index updates creates unacceptable latency spikes.\n  2. **Double Buffering / Shadow Indexing**:\n     - Crawlers build an entirely separate **new version** of the index (shadow index) on separate storage without touching the active index.\n     - Once index generation finishes, an atomic pointer swap instantaneously switches incoming user queries to the new index.\n  3. **Eventual Consistency & Partitioning**:\n     - Indexes are partitioned (sharded) across thousands of server nodes by document ID or term. Updates are applied incrementally partition by partition."
+    },
+    {
+      "number": 5,
+      "title": "P2P Desktop Computers: Availability, Security, and Replication.",
+      "heading": "Question 5: P2P Desktop Computers: Availability, Security, and Replication.",
+      "anchor": "question-5-p2p-desktop-computers-availability-security-and-replication",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\n1. **Implications for Availability**:\n   - Consumer desktop computers in homes and offices suffer from high churn: users shut them down at night, reboot for OS updates, or lose Internet connectivity.\n   - As a result, the availability of any single node is low (often $< 50\\%$).\n2. **Implications for Security**:\n   - Host computers lack enterprise physical and network security. They may be infected with malware, controlled by adversaries, or packet-sniffed.\n   - Data stored in plaintext on peer hard drives is vulnerable to unauthorized inspection and tampering.\n3. **Overcoming Weaknesses via Replication**:\n   - **Availability Solution**: Store each data object across $k$ independent peers (e.g., $k=8$). Even if individual node availability is $p = 0.5$, the probability that all $k$ replicas are simultaneously offline is $(1 - p)^k = 0.5^8 \\approx 0.0039$ ($99.6\\%$ availability).\n   - **Security Solution**:\n     - *Confidentiality*: Encrypt data with strong client-side encryption (AES-256) before uploading; peers store only ciphertext.\n     - *Integrity*: Store cryptographic hash digests (SHA-256) in a signed root manifest; when retrieving chunks, peers verify hashes to reject tampered data."
+    },
+    {
+      "number": 6,
+      "title": "Local resources vulnerable to untrusted mobile code.",
+      "heading": "Question 6: Local resources vulnerable to untrusted mobile code.",
+      "anchor": "question-6-local-resources-vulnerable-to-untrusted-mobile-code",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\nWhen an untrusted program (e.g., JavaScript, Java Applet, or downloaded executable) runs on a local machine, the following resources are vulnerable:\n1. **Local Filesystem & Storage**: Sensitive private files (passwords, SSH private keys, personal photos) can be read, exfiltrated, or encrypted by ransomware.\n2. **Network Interfaces & Sockets**: The program can open arbitrary sockets to participate in DDoS botnets, scan internal private intranet hosts, or transmit stolen credentials to command-and-control servers.\n3. **System Memory & Process Memory Space**: Attempting buffer overflows to execute arbitrary shellcode or reading sensitive tokens from other processes.\n4. **Physical Peripherals**: Accessing webcams, microphones, or keyloggers to record user activity without authorization.\n5. **CPU & GPU Compute**: Hijacking hardware for cryptocurrency mining or exhaustive cryptographic cracking, causing thermal damage and denial of service."
+    },
+    {
+      "number": 7,
+      "title": "Why is setting a guaranteed response time bound generally impossible for a simple server?",
+      "heading": "Question 7: Why is setting a guaranteed response time bound generally impossible for a simple server?",
+      "anchor": "question-7-why-is-setting-a-guaranteed-response-time-bound-generally-impossible-for-a-simple-server",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\n1. **Why Impossible on General-Purpose Systems**:\n   - **OS Scheduling Jitter**: General-purpose operating systems (Linux, Windows) use preemptive time-sharing schedulers. The server process can be preempted by interrupts, background daemons, or page faults at any unpredictable moment.\n   - **Non-Deterministic Network Delays**: Packets travel across switches and routers subject to queuing delays, packet drops, retransmissions, and bufferbloat.\n   - **Hardware Unpredictability**: CPU cache misses, garbage collection pauses, and virtual memory paging introduce arbitrary latency variations.\n2. **What Would Be Required for Bounded Execution?**:\n   - Real-Time Operating System (**RTOS**) with strictly prioritized, non-preemptible scheduling.\n   - Dedicated physical network links with resource reservation protocols (e.g., **RSVP**, ATM, Time-Sensitive Networking TSN) guaranteeing zero packet collision and fixed transmission times.\n   - Hard memory pinning to prevent paging.\n3. **Is This Practical?**:\n   - **Not practical for general Internet applications**: The open Internet is an uncoordinated, best-effort packet-switched network with no end-to-end bandwidth or delay reservations.\n   - **Practical only in specialized niches**: Avionics, automotive brake-by-wire, industrial robotic control systems."
+    },
+    {
+      "number": 8,
+      "title": "Why NTP gives no guaranteed bound for clock differences.",
+      "heading": "Question 8: Why NTP gives no guaranteed bound for clock differences.",
+      "anchor": "question-8-why-ntp-gives-no-guaranteed-bound-for-clock-differences",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\nEven though the Network Time Protocol (NTP) provides statistical synchronization, it cannot guarantee a strict theoretical bound on clock skew because:\n1. **Asymmetric Network Transmission Delays**:\n   - NTP assumes the outbound transit time ($T_{\\text{client} \\to \\text{server}}$) equals inbound transit time ($T_{\\text{server} \\to \\text{client}}$).\n   - On the Internet, asymmetric routing paths are common: packets from A to B travel via a completely different path than packets from B to A.\n   - If transit delays are asymmetric, the calculated clock offset $\\theta$ has an inherent error that cannot be eliminated without knowing exact one-way delay.\n2. **Unpredictable Packet Jitter**:\n   - Intermediate Internet router queue lengths change millisecond-by-millisecond depending on unrelated cross-traffic, making message delay variable and unbounded."
+    },
+    {
+      "number": 9,
+      "title": "Security threats on the Internet (Processes, Channels, DoS).",
+      "heading": "Question 9: Security threats on the Internet (Processes, Channels, DoS).",
+      "anchor": "question-9-security-threats-on-the-internet-processes-channels-dos",
+      "mermaidCount": 0,
+      "imageCount": 0,
+      "markdown": "**Answer**:\n1. **Threats to Processes**:\n   - *Masquerading / Impersonation*: An attacker pretends to be a legitimate server or client (e.g., spoofing a banking website or forging authorization headers).\n   - *Trojan Horses / Malicious Code Injection*: Tricking a server process into executing malicious payloads (e.g., SQL Injection, Remote Code Execution).\n2. **Threats to Communication Channels**:\n   - *Eavesdropping (Sniffing)*: Intercepting plaintext packets traversing public routers to steal confidential passwords, cookies, or credit card numbers.\n   - *Message Tampering*: Modifying packet contents in flight (e.g., altering a bank wire transfer destination account number).\n   - *Replay Attacks*: Recording valid encrypted request packets and replaying them across the channel to duplicate an action.\n3. **Denial of Service (DoS / DDoS)**:\n   - Flooding a server's network bandwidth or CPU with overwhelming bogus traffic (e.g., TCP SYN floods, DNS amplification attacks), exhausting server buffers and preventing legitimate users from accessing services."
+    }
+  ],
+  "appendixSections": [],
+  "stats": {
+    "questionCount": 9,
+    "mermaidCount": 0,
+    "imageCount": 0,
+    "lineCount": 140
+  },
+  "rawMarkdown": "# Chapter 2: System Models — TP 04 Lab Report\n\n## 📝 TP04: Complete Solutions & Explanations\n\n### Question 1: Comparison – Centralized, Decentralized, and Distributed systems.\n**Answer**:\n1. **Centralized System**:\n   - *Definition*: A single central node manages all data, computing, and administrative decisions.\n   - *Architecture*: Star topology; all client nodes connect directly to the central hub.\n   - *Pros*: Simple data consistency, straightforward security enforcement, easy administration.\n   - *Cons & Limitations*: Single point of failure; hard hardware scalability bottleneck; vulnerable to network link failures to the hub.\n   - *Example*: Legacy IBM Mainframe system.\n2. **Decentralized System**:\n   - *Definition*: Control is partitioned among several central hubs/coordinators, each managing its local cluster of nodes.\n   - *Architecture*: Hierarchical or federated tree topology.\n   - *Pros*: Better local fault tolerance; reduced bottleneck at top level; handles regional traffic efficiently.\n   - *Cons & Limitations*: Coordination between regional hubs is complex; failure of a hub isolates its entire sub-network.\n   - *Example*: The Domain Name System (DNS) or cellular telecom infrastructure.\n3. **Distributed System**:\n   - *Definition*: Autonomous nodes communicate solely by message passing without any centralized coordinator.\n   - *Architecture*: Mesh network where any node can communicate with any reachable peer.\n   - *Pros*: Extreme fault tolerance, limitless horizontal scalability, no single point of failure.\n   - *Cons & Limitations*: Extreme algorithmic complexity (consensus, clock synchronization, concurrency control); high network communication overhead.\n   - *Example*: Apache Cassandra distributed database, BitTorrent network.\n\n---\n\n### Question 2: Problems with direct coupling in remote invocation & advantages of space/time uncoupling.\n**Answer**:\n1. **Problems in Direct Coupling (Remote Invocation / RPC / RMI)**:\n   - **Space Coupling**: The client must explicitly know the network IP address, port number, and interface signature of the target server. If the server migrates or changes port, clients break unless reconfiguration occurs.\n   - **Time Coupling**: Both sender and receiver must be active, running, and reachable at the exact moment of communication. If the server is offline or experiencing network downtime, the client's invocation fails or blocks indefinitely.\n   - **Rigid Synchronization**: Direct RPCs typically block the client thread waiting for a response, wasting compute resources and cascading delays across microservices.\n2. **Advantages of Space and Time Uncoupling (Indirect Communication)**:\n   - **Dynamic Scalability**: Senders publish messages without caring how many receivers exist (1, 100, or 0). Receivers can be dynamically added or removed without reconfiguring senders.\n   - **Tolerance of Intermittent Connectivity**: Messages persist in intermediate queues or topic logs (e.g., Kafka). Nodes can go offline, reboot, or undergo maintenance without losing messages.\n   - **Asynchronous Execution**: Senders proceed immediately after handing messages to local buffers, eliminating synchronous latency bottlenecks.\n\n---\n\n### Question 3: Client-server architecture of major Internet applications (Web, Email, Netnews).\n**Answer**:\n1. **The World Wide Web (HTTP)**:\n   - *Client*: Web browsers (Chrome, Firefox) parsing HTML/CSS/JS and issuing HTTP/HTTPS requests.\n   - *Server*: Web servers (Nginx, Apache) listening on port 80/443, retrieving files or routing requests to application logic.\n   - *Protocol*: Stateless request-reply over TCP.\n2. **Electronic Mail (SMTP, IMAP, POP3)**:\n   - *Client*: Mail User Agent (MUA, e.g., Thunderbird, Outlook, Apple Mail).\n   - *Server*: Mail Transfer Agent (MTA, e.g., Postfix) and Mail Delivery Agent (MDA, e.g., Dovecot).\n   - *Architecture*: A client uses **SMTP** (port 25/587) to send mail to its outgoing server. The outgoing server acts as a client to forward mail via SMTP to the recipient's domain MTA. The recipient uses **IMAP** (port 993) or **POP3** (port 995) to retrieve stored messages from their mailbox server.\n3. **Netnews (Usenet / NNTP)**:\n   - *Client*: Newsreaders connecting via Network News Transfer Protocol (**NNTP**, port 119/563).\n   - *Architecture*: Federated client-server with peer-to-peer flooding. Users post articles to their local news server. News servers flood newly received articles to neighboring news servers using a flood-fill algorithm, ensuring all servers synchronize newsgroup feeds.\n\n---\n\n### Question 4: Concurrency in Search Engines: Index Queries vs. Web Crawlers.\n**Answer**:\n- **Architecture**:\n  A search engine concurrently executes two major tasks:\n  1. *User Query Serving*: Millions of user queries reading search indexes to retrieve matching web results (read-heavy, low-latency requirement $< 100 \\text{ ms}$).\n  2. *Web Crawling & Index Building*: Background crawler spiders downloading web pages and updating inverted indexes (write-heavy, batch processing).\n- **Synchronization Requirements**:\n  1. **Readers-Writers Concurrency Control**:\n     - Direct in-place modification of active index structures will corrupt search results for concurrent user queries.\n     - Standard locks (Mutex) are unusable because blocking user queries during massive multi-gigabyte index updates creates unacceptable latency spikes.\n  2. **Double Buffering / Shadow Indexing**:\n     - Crawlers build an entirely separate **new version** of the index (shadow index) on separate storage without touching the active index.\n     - Once index generation finishes, an atomic pointer swap instantaneously switches incoming user queries to the new index.\n  3. **Eventual Consistency & Partitioning**:\n     - Indexes are partitioned (sharded) across thousands of server nodes by document ID or term. Updates are applied incrementally partition by partition.\n\n---\n\n### Question 5: P2P Desktop Computers: Availability, Security, and Replication.\n**Answer**:\n1. **Implications for Availability**:\n   - Consumer desktop computers in homes and offices suffer from high churn: users shut them down at night, reboot for OS updates, or lose Internet connectivity.\n   - As a result, the availability of any single node is low (often $< 50\\%$).\n2. **Implications for Security**:\n   - Host computers lack enterprise physical and network security. They may be infected with malware, controlled by adversaries, or packet-sniffed.\n   - Data stored in plaintext on peer hard drives is vulnerable to unauthorized inspection and tampering.\n3. **Overcoming Weaknesses via Replication**:\n   - **Availability Solution**: Store each data object across $k$ independent peers (e.g., $k=8$). Even if individual node availability is $p = 0.5$, the probability that all $k$ replicas are simultaneously offline is $(1 - p)^k = 0.5^8 \\approx 0.0039$ ($99.6\\%$ availability).\n   - **Security Solution**:\n     - *Confidentiality*: Encrypt data with strong client-side encryption (AES-256) before uploading; peers store only ciphertext.\n     - *Integrity*: Store cryptographic hash digests (SHA-256) in a signed root manifest; when retrieving chunks, peers verify hashes to reject tampered data.\n\n---\n\n### Question 6: Local resources vulnerable to untrusted mobile code.\n**Answer**:\nWhen an untrusted program (e.g., JavaScript, Java Applet, or downloaded executable) runs on a local machine, the following resources are vulnerable:\n1. **Local Filesystem & Storage**: Sensitive private files (passwords, SSH private keys, personal photos) can be read, exfiltrated, or encrypted by ransomware.\n2. **Network Interfaces & Sockets**: The program can open arbitrary sockets to participate in DDoS botnets, scan internal private intranet hosts, or transmit stolen credentials to command-and-control servers.\n3. **System Memory & Process Memory Space**: Attempting buffer overflows to execute arbitrary shellcode or reading sensitive tokens from other processes.\n4. **Physical Peripherals**: Accessing webcams, microphones, or keyloggers to record user activity without authorization.\n5. **CPU & GPU Compute**: Hijacking hardware for cryptocurrency mining or exhaustive cryptographic cracking, causing thermal damage and denial of service.\n\n---\n\n### Question 7: Why is setting a guaranteed response time bound generally impossible for a simple server?\n**Answer**:\n1. **Why Impossible on General-Purpose Systems**:\n   - **OS Scheduling Jitter**: General-purpose operating systems (Linux, Windows) use preemptive time-sharing schedulers. The server process can be preempted by interrupts, background daemons, or page faults at any unpredictable moment.\n   - **Non-Deterministic Network Delays**: Packets travel across switches and routers subject to queuing delays, packet drops, retransmissions, and bufferbloat.\n   - **Hardware Unpredictability**: CPU cache misses, garbage collection pauses, and virtual memory paging introduce arbitrary latency variations.\n2. **What Would Be Required for Bounded Execution?**:\n   - Real-Time Operating System (**RTOS**) with strictly prioritized, non-preemptible scheduling.\n   - Dedicated physical network links with resource reservation protocols (e.g., **RSVP**, ATM, Time-Sensitive Networking TSN) guaranteeing zero packet collision and fixed transmission times.\n   - Hard memory pinning to prevent paging.\n3. **Is This Practical?**:\n   - **Not practical for general Internet applications**: The open Internet is an uncoordinated, best-effort packet-switched network with no end-to-end bandwidth or delay reservations.\n   - **Practical only in specialized niches**: Avionics, automotive brake-by-wire, industrial robotic control systems.\n\n---\n\n### Question 8: Why NTP gives no guaranteed bound for clock differences.\n**Answer**:\nEven though the Network Time Protocol (NTP) provides statistical synchronization, it cannot guarantee a strict theoretical bound on clock skew because:\n1. **Asymmetric Network Transmission Delays**:\n   - NTP assumes the outbound transit time ($T_{\\text{client} \\to \\text{server}}$) equals inbound transit time ($T_{\\text{server} \\to \\text{client}}$).\n   - On the Internet, asymmetric routing paths are common: packets from A to B travel via a completely different path than packets from B to A.\n   - If transit delays are asymmetric, the calculated clock offset $\\theta$ has an inherent error that cannot be eliminated without knowing exact one-way delay.\n2. **Unpredictable Packet Jitter**:\n   - Intermediate Internet router queue lengths change millisecond-by-millisecond depending on unrelated cross-traffic, making message delay variable and unbounded.\n\n---\n\n### Question 9: Security threats on the Internet (Processes, Channels, DoS).\n**Answer**:\n1. **Threats to Processes**:\n   - *Masquerading / Impersonation*: An attacker pretends to be a legitimate server or client (e.g., spoofing a banking website or forging authorization headers).\n   - *Trojan Horses / Malicious Code Injection*: Tricking a server process into executing malicious payloads (e.g., SQL Injection, Remote Code Execution).\n2. **Threats to Communication Channels**:\n   - *Eavesdropping (Sniffing)*: Intercepting plaintext packets traversing public routers to steal confidential passwords, cookies, or credit card numbers.\n   - *Message Tampering*: Modifying packet contents in flight (e.g., altering a bank wire transfer destination account number).\n   - *Replay Attacks*: Recording valid encrypted request packets and replaying them across the channel to duplicate an action.\n3. **Denial of Service (DoS / DDoS)**:\n   - Flooding a server's network bandwidth or CPU with overwhelming bogus traffic (e.g., TCP SYN floods, DNS amplification attacks), exhausting server buffers and preventing legitimate users from accessing services."
+}

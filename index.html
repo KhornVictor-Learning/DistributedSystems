@@ -1,193 +1,1044 @@
----
-layout: default
-title: Home — TP Labs
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed Systems — Practical Labs (TP01–TP05)</title>
+  <meta name="description" content="Distributed Systems (I4-GIC-A / S1, ITC) — Client-side JSON & JS viewer for TP01–TP05" />
 
-<style>
-  .hero {
-    padding: 1.5rem 1.75rem;
-    border-radius: 12px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    margin-bottom: 1.75rem;
-  }
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #f1f5f9;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
 
-  .hero h1 {
-    margin: 0 0 0.4rem;
-    border-bottom: none;
-    padding-bottom: 0;
-  }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-muted: #1e293b;
+      --border: #273244;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #1e293b;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
 
-  .hero p {
-    margin: 0.35rem 0 0;
-    color: var(--text-muted);
-  }
+    * { box-sizing: border-box; }
 
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
-  }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
 
-  .filter-input {
-    flex: 1 1 260px;
-    padding: 0.65rem 0.9rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 0.95rem;
-  }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
 
-  .filter-input:focus {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-  }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
 
-  .tp-count {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
 
-  .tp-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-  }
+    .brand:hover { color: var(--accent); }
 
-  .tp-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 1.2rem 1.3rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface-muted);
-    text-decoration: none !important;
-    color: var(--text) !important;
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
 
-  .tp-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    box-shadow: var(--shadow);
-  }
+    .nav-pill {
+      display: inline-block;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
 
-  .tp-badge {
-    display: inline-block;
-    width: fit-content;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
+    .nav-pill:hover,
+    .nav-pill.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
 
-  .tp-title {
-    margin: 0;
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1.35;
-  }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-  .tp-chapter {
-    margin: 0;
-    font-size: 0.86rem;
-    color: var(--text-muted);
-  }
+    .theme-btn:hover { border-color: var(--accent); }
 
-  .tp-action {
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-</style>
+    .container {
+      max-width: 1060px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
 
-<section class="hero">
-  <h1>Distributed Systems — Practical Labs (TP)</h1>
-  <p>
-    <strong>Institution:</strong> Institute of Technology of Cambodia (ITC / Techno) &middot;
-    <strong>Class:</strong> I4-GIC-A / S1 &middot;
-    <strong>Lecturer:</strong> Khem Thay
-  </p>
-  <p>
-    All Markdown lessons in this repository are transformed to HTML by <strong>Jekyll</strong>.
-    This main index links strictly to the practical lab reports (<code>TP*.md</code>).
-  </p>
-</section>
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem 2.1rem;
+      box-shadow: var(--shadow);
+    }
 
-{% assign sorted_pages = site.pages | sort: "name" %}
-{% assign tp_total = 0 %}
-{% for p in sorted_pages %}
-  {% assign prefix = p.name | slice: 0, 2 %}
-  {% assign ext = p.name | slice: -3, 3 %}
-  {% if prefix == "TP" and ext == ".md" %}
-    {% assign tp_total = tp_total | plus: 1 %}
-  {% endif %}
-{% endfor %}
+    @media (max-width: 640px) {
+      .panel { padding: 1.2rem 1rem; }
+    }
 
-<div class="filter-bar">
-  <input
-    class="filter-input"
-    type="search"
-    id="tp-search"
-    placeholder="Filter TP labs by number, title, or chapter..."
-    aria-label="Filter TP labs"
-  />
-  <span class="tp-count" id="tp-count">{{ tp_total }} TP Lab Pages</span>
-</div>
+    .hero {
+      padding: 1.4rem 1.6rem;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
 
-<div class="tp-grid" id="tp-grid">
-  {% for p in sorted_pages %}
-    {% assign prefix = p.name | slice: 0, 2 %}
-    {% assign ext = p.name | slice: -3, 3 %}
-    {% if prefix == "TP" and ext == ".md" %}
-      {% assign path_parts = p.path | split: "/" %}
-      {% if path_parts.size > 1 %}
-        {% assign chapter_name = path_parts[0] %}
-      {% else %}
-        {% assign chapter_name = "General" %}
-      {% endif %}
-      <a
-        class="tp-card"
-        href="{{ p.url | replace: ' ', '%20' | relative_url }}"
-        data-search="{{ p.name | downcase }} {{ p.title | downcase }} {{ chapter_name | downcase }}"
-      >
-        <div>
-          <span class="tp-badge">{{ p.name | remove: ".md" }}</span>
-          <h2 class="tp-title">{{ p.title | default: p.name }}</h2>
-          <p class="tp-chapter">{{ chapter_name }}</p>
-        </div>
-        <span class="tp-action">Open HTML Lesson &rarr;</span>
-      </a>
-    {% endif %}
-  {% endfor %}
-</div>
+    .hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const input = document.getElementById("tp-search");
-    const cards = Array.from(document.querySelectorAll("#tp-grid .tp-card"));
-    const counter = document.getElementById("tp-count");
-    if (!input || !counter) return;
+    .hero p {
+      margin: 0.3rem 0 0;
+      color: var(--text-muted);
+    }
 
-    input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      let visible = 0;
-      cards.forEach((card) => {
-        const hay = card.getAttribute("data-search") || "";
-        const show = !q || hay.includes(q);
-        card.style.display = show ? "" : "none";
-        if (show) visible += 1;
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-input {
+      flex: 1 1 280px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .filter-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .tp-count {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .tp-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tp-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .tp-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tp-badge {
+      display: inline-block;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tp-stats {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .tp-title {
+      margin: 0.55rem 0 0.3rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .tp-chapter {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .tp-q-preview {
+      margin: 0.65rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .tp-q-preview li { margin-bottom: 0.2rem; }
+
+    .tp-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .json-link {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .json-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .page-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .lesson-header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-header h1 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.8rem;
+      line-height: 1.25;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .meta-chip {
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .toc-box {
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .toc-box h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    .toc-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.3rem 1.25rem;
+    }
+
+    .toc-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .toc-list a:hover { text-decoration: underline; }
+
+    .question-card {
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--border);
+    }
+
+    .question-card h2.q-heading {
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 {
+      margin-top: 1.35em;
+      margin-bottom: 0.55em;
+      line-height: 1.3;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .markdown-body a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .markdown-body a:hover { text-decoration: underline; }
+
+    .markdown-body blockquote {
+      margin: 0.9rem 0;
+      padding: 0.7rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-muted);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .markdown-body blockquote p:last-child { margin-bottom: 0; }
+
+    .markdown-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 5px;
+    }
+
+    .markdown-body pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.88em;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--border);
+      padding: 0.58rem 0.82rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: var(--surface-muted);
+      font-weight: 600;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0.75rem 0;
+    }
+
+    .markdown-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    pre.mermaid {
+      background: #ffffff !important;
+      color: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    mjx-container {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .pager-footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .error-box {
+      padding: 1.2rem;
+      border-radius: 10px;
+      border: 1px solid #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .footer {
+      max-width: 1060px;
+      margin: 0 auto 2rem;
+      padding: 0 1.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ds-theme");
+      if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEscapes: true
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" id="brand-link">Distributed Systems — TP Labs (JSON)</a>
+      <nav class="nav-links" id="nav-links" aria-label="TP Navigation">
+        <a class="nav-pill active" href="./">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div class="panel">Loading TP lab index from JSON...</div>
+  </main>
+
+  <footer class="footer">
+    Institute of Technology of Cambodia (ITC) &middot; I4-GIC-A / S1 &middot; Distributed Systems &middot; Client-Side JSON + JavaScript Renderer
+  </footer>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+
+    const appEl = document.getElementById("app");
+    const navEl = document.getElementById("nav-links");
+    const brandLink = document.getElementById("brand-link");
+    let manifestCache = null;
+    const lessonCache = new Map();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function githubSlug(heading) {
+      return String(heading)
+        .trim()
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N} -]/gu, "")
+        .replace(/ /g, "-");
+    }
+
+    function setupThemeButton(btn) {
+      const updateLabel = () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        btn.textContent = isDark ? "Light" : "Dark";
+      };
+      updateLabel();
+      btn.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("ds-theme", next);
+        updateLabel();
       });
-      counter.textContent = `${visible} TP Lab Page${visible === 1 ? "" : "s"}`;
+    }
+
+    function renderNavbar(lessons, activeCode) {
+      navEl.innerHTML = "";
+      const homeLink = document.createElement("a");
+      homeLink.className = "nav-pill" + (!activeCode ? " active" : "");
+      homeLink.href = "./";
+      homeLink.textContent = "Home";
+      homeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateTo(null);
+      });
+      navEl.appendChild(homeLink);
+
+      lessons.forEach((item) => {
+        const link = document.createElement("a");
+        link.className = "nav-pill" + (activeCode === item.code ? " active" : "");
+        link.href = `?tp=${encodeURIComponent(item.code)}`;
+        link.textContent = item.code;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          navigateTo(item.code);
+        });
+        navEl.appendChild(link);
+      });
+
+      const themeBtn = document.createElement("button");
+      themeBtn.className = "theme-btn";
+      themeBtn.type = "button";
+      themeBtn.setAttribute("aria-label", "Toggle color theme");
+      setupThemeButton(themeBtn);
+      navEl.appendChild(themeBtn);
+    }
+
+    function renderMarkdownInto(targetEl, rawMd) {
+      const mermaids = [];
+      const codeBlocks = [];
+      const inlineCodes = [];
+      const maths = [];
+
+      let work = String(rawMd || "");
+
+      // 1. Extract Mermaid fenced blocks
+      work = work.replace(/```mermaid\r?\n([\s\S]*?)```/g, (_, body) => {
+        const idx = mermaids.length;
+        mermaids.push(body.trim());
+        return `\n\nXDSMERMAID${idx}X\n\n`;
+      });
+
+      // 2. Mask all other fenced code blocks so $ inside code is ignored
+      work = work.replace(/```[\s\S]*?```/g, (full) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(full);
+        return `XDSCODEBLOCK${idx}X`;
+      });
+
+      // 3. Mask inline code spans
+      work = work.replace(/`[^`\n]+`/g, (full) => {
+        const idx = inlineCodes.length;
+        inlineCodes.push(full);
+        return `XDSINLINECODE${idx}X`;
+      });
+
+      // 4. Mask display math $$...$$ and inline math $...$ before marked parses _ / *
+      work = work.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+        const idx = maths.length;
+        maths.push({ display: true, tex });
+        return `XDSMATH${idx}X`;
+      });
+
+      work = work.replace(/(^|[^\\])\$([^\n$]+?)\$/g, (_, prefix, tex) => {
+        const idx = maths.length;
+        maths.push({ display: false, tex });
+        return `${prefix}XDSMATH${idx}X`;
+      });
+
+      // 5. Restore non-mermaid code blocks & inline code before marked parses
+      work = work.replace(/XDSCODEBLOCK(\d+)X/g, (_, i) => codeBlocks[Number(i)]);
+      work = work.replace(/XDSINLINECODE(\d+)X/g, (_, i) => inlineCodes[Number(i)]);
+
+      // 6. Parse Markdown via marked
+      let html = window.marked
+        ? window.marked.parse(work, { gfm: true, breaks: false })
+        : `<pre>${escapeHtml(work)}</pre>`;
+
+      // 7. Restore escaped math strings (protecting < and > from HTML parser)
+      html = html.replace(/XDSMATH(\d+)X/g, (_, i) => {
+        const m = maths[Number(i)];
+        const safeTex = escapeHtml(m.tex);
+        return m.display ? `$$${safeTex}$$` : `$${safeTex}$`;
+      });
+
+      targetEl.innerHTML = html;
+
+      // 8. Replace Mermaid placeholders with safe textContent <pre class="mermaid">
+      targetEl.querySelectorAll("p, div").forEach((el) => {
+        const txt = (el.textContent || "").trim();
+        const match = txt.match(/^XDSMERMAID(\d+)X$/);
+        if (match) {
+          const pre = document.createElement("pre");
+          pre.className = "mermaid";
+          pre.textContent = mermaids[Number(match[1])];
+          el.replaceWith(pre);
+        }
+      });
+
+      // Also catch standalone text node placeholders if not wrapped in <p>
+      if (targetEl.innerHTML.includes("XDSMERMAID")) {
+        const walker = document.createTreeWalker(targetEl, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && /XDSMERMAID\d+X/.test(node.nodeValue)) {
+            nodes.push(node);
+          }
+        }
+        nodes.forEach((n) => {
+          const m = n.nodeValue.trim().match(/^XDSMERMAID(\d+)X$/);
+          if (m) {
+            const pre = document.createElement("pre");
+            pre.className = "mermaid";
+            pre.textContent = mermaids[Number(m[1])];
+            n.parentNode.replaceChild(pre, n);
+          }
+        });
+      }
+
+      // 9. Assign GitHub-style IDs to all headings inside rendered body
+      targetEl.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((h) => {
+        if (!h.id) h.id = githubSlug(h.textContent || "");
+      });
+    }
+
+    async function renderDiagramsAndMath(rootEl) {
+      const mermaidNodes = Array.from(rootEl.querySelectorAll("pre.mermaid"));
+      if (mermaidNodes.length > 0) {
+        try {
+          await mermaid.run({ nodes: mermaidNodes });
+        } catch (err) {
+          console.error("Mermaid render error:", err);
+        }
+      }
+      if (window.MathJax && window.MathJax.startup) {
+        try {
+          await window.MathJax.startup.promise;
+          await window.MathJax.typesetPromise([rootEl]);
+        } catch (err) {
+          console.error("MathJax render error:", err);
+        }
+      }
+    }
+
+    function renderHome(manifest) {
+      document.title = `${manifest.course} — Practical Labs (TP01–TP05)`;
+      const lessons = manifest.lessons || [];
+      renderNavbar(lessons, null);
+
+      const cardsHtml = lessons
+        .map((item) => {
+          const qPreview = (item.questionTitles || [])
+            .slice(0, 4)
+            .map((qt) => `<li>${escapeHtml(qt)}</li>`)
+            .join("");
+          const moreCount = Math.max(0, (item.questionTitles || []).length - 4);
+          const moreLi = moreCount > 0 ? `<li><em>+${moreCount} more questions...</em></li>` : "";
+          const searchBlob = escapeHtml(
+            [item.code, item.title, item.chapter, item.chapterDir, ...(item.questionTitles || [])]
+              .join(" ")
+              .toLowerCase()
+          );
+
+          return `
+            <div class="tp-card" data-search="${searchBlob}">
+              <div>
+                <div class="tp-card-top">
+                  <span class="tp-badge">${escapeHtml(item.code)}</span>
+                  <span class="tp-stats">${item.stats.questionCount} Qs &middot; ${item.stats.mermaidCount} diagrams${item.stats.imageCount ? ` &middot; ${item.stats.imageCount} photos` : ""}</span>
+                </div>
+                <h2 class="tp-title">${escapeHtml(item.title)}</h2>
+                <p class="tp-chapter">${escapeHtml(item.chapter)}</p>
+                <ul class="tp-q-preview">${qPreview}${moreLi}</ul>
+              </div>
+              <div class="tp-card-actions">
+                <a class="btn-primary tp-open-link" href="?tp=${encodeURIComponent(item.code)}" data-tp="${escapeHtml(item.code)}">Open Lesson &rarr;</a>
+                <a class="json-link" href="${encodeURI("./" + item.jsonPath)}" target="_blank" rel="noopener">JSON</a>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      appEl.innerHTML = `
+        <div class="panel">
+          <section class="hero">
+            <h1>${escapeHtml(manifest.course)} — Practical Labs (TP)</h1>
+            <p>
+              <strong>Institution:</strong> ${escapeHtml(manifest.institution)} &middot;
+              <strong>Class:</strong> ${escapeHtml(manifest.class)} &middot;
+              <strong>Lecturer:</strong> ${escapeHtml(manifest.lecturer)}
+            </p>
+            <p>
+              Main HTML resource powered purely by <strong>JavaScript + JSON</strong> (<code>TP01.json</code>–<code>TP05.json</code>).
+            </p>
+          </section>
+
+          <div class="filter-bar">
+            <input
+              class="filter-input"
+              type="search"
+              id="tp-search"
+              placeholder="Search TP number, chapter, or question title..."
+              aria-label="Search TP labs"
+            />
+            <span class="tp-count" id="tp-count">${lessons.length} TP Lab Pages</span>
+          </div>
+
+          <div class="tp-grid" id="tp-grid">${cardsHtml}</div>
+        </div>
+      `;
+
+      appEl.querySelectorAll(".tp-open-link").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          navigateTo(a.getAttribute("data-tp"));
+        });
+      });
+
+      const input = document.getElementById("tp-search");
+      const cards = Array.from(appEl.querySelectorAll("#tp-grid .tp-card"));
+      const counter = document.getElementById("tp-count");
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const hay = card.getAttribute("data-search") || "";
+          const show = !q || hay.includes(q);
+          card.style.display = show ? "" : "none";
+          if (show) visible += 1;
+        });
+        counter.textContent = `${visible} TP Lab Page${visible === 1 ? "" : "s"}`;
+      });
+    }
+
+    async function loadLessonJson(item) {
+      if (lessonCache.has(item.code)) {
+        return lessonCache.get(item.code);
+      }
+      const res = await fetch(encodeURI("./" + item.jsonPath));
+      if (!res.ok) throw new Error(`HTTP ${res.status} loading ${item.jsonPath}`);
+      const data = await res.json();
+      lessonCache.set(item.code, data);
+      return data;
+    }
+
+    async function renderLesson(manifest, tpCode) {
+      const lessons = manifest.lessons || [];
+      const idx = lessons.findIndex((x) => x.code.toUpperCase() === tpCode.toUpperCase());
+      if (idx === -1) {
+        renderNavbar(lessons, null);
+        appEl.innerHTML = `
+          <div class="panel">
+            <div class="error-box">
+              <h2>Lesson Not Found</h2>
+              <p>Could not find <code>${escapeHtml(tpCode)}</code> in <code>lessons.json</code>.</p>
+              <a class="btn-primary" href="./" id="err-home">Back to Home</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("err-home").addEventListener("click", (e) => {
+          e.preventDefault();
+          navigateTo(null);
+        });
+        return;
+      }
+
+      const item = lessons[idx];
+      renderNavbar(lessons, item.code);
+      appEl.innerHTML = `<div class="panel">Loading <code>${escapeHtml(item.jsonPath)}</code>...</div>`;
+
+      const doc = await loadLessonJson(item);
+      document.title = `${doc.code} — ${doc.title}`;
+
+      const metaChips = Object.entries(doc.metadata || {})
+        .map(([k, v]) => `<span class="meta-chip"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</span>`)
+        .join("");
+
+      const tocItems = (doc.tableOfContents || [])
+        .map((t) => `<li><a href="#${escapeHtml(t.anchor)}">${escapeHtml(t.title)}</a></li>`)
+        .join("");
+
+      const prevItem = idx > 0 ? lessons[idx - 1] : null;
+      const nextItem = idx < lessons.length - 1 ? lessons[idx + 1] : null;
+
+      appEl.innerHTML = `
+        <div class="page-meta-bar">
+          <a class="back-link" href="./" id="back-home">&larr; All TP Lessons</a>
+          <span>
+            JSON: <a href="${encodeURI("./" + doc.jsonPath)}" target="_blank" rel="noopener"><code>${escapeHtml(doc.jsonPath)}</code></a>
+            &middot; Source: <code>${escapeHtml(doc.sourceMd)}</code>
+          </span>
+        </div>
+
+        <article class="panel markdown-body" id="lesson-article">
+          <div class="lesson-header">
+            <span class="tp-badge">${escapeHtml(doc.code)}</span>
+            <h1>${escapeHtml(doc.title)}</h1>
+            ${doc.subtitle ? `<p><strong>${escapeHtml(doc.subtitle)}</strong></p>` : ""}
+            <div class="meta-grid">${metaChips}</div>
+          </div>
+
+          <div class="toc-box">
+            <h2>Table of Contents (${doc.questions.length} Questions)</h2>
+            <ol class="toc-list">${tocItems}</ol>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              class="filter-input"
+              type="search"
+              id="q-filter"
+              placeholder="Filter questions in ${escapeHtml(doc.code)}..."
+              aria-label="Filter questions"
+            />
+            <span class="tp-count" id="q-count">${doc.questions.length} Questions</span>
+          </div>
+
+          <div id="questions-container"></div>
+          <div id="appendix-container"></div>
+
+          <div class="pager-footer">
+            ${prevItem ? `<a class="nav-pill pager-link" href="?tp=${encodeURIComponent(prevItem.code)}" data-tp="${escapeHtml(prevItem.code)}">&larr; ${escapeHtml(prevItem.code)}</a>` : `<span></span>`}
+            <a class="nav-pill" href="#top" id="scroll-top">&uarr; Top</a>
+            ${nextItem ? `<a class="nav-pill pager-link" href="?tp=${encodeURIComponent(nextItem.code)}" data-tp="${escapeHtml(nextItem.code)}">${escapeHtml(nextItem.code)} &rarr;</a>` : `<span></span>`}
+          </div>
+        </article>
+      `;
+
+      document.getElementById("back-home").addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateTo(null);
+      });
+      document.getElementById("scroll-top").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      appEl.querySelectorAll(".pager-link").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          navigateTo(a.getAttribute("data-tp"));
+        });
+      });
+
+      const qContainer = document.getElementById("questions-container");
+      doc.questions.forEach((q) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+        card.setAttribute("data-q-search", `${q.number} ${q.heading} ${q.title}`.toLowerCase());
+
+        const h2 = document.createElement("h2");
+        h2.className = "q-heading";
+        h2.id = q.anchor;
+        h2.textContent = q.heading;
+
+        const bodyDiv = document.createElement("div");
+        renderMarkdownInto(bodyDiv, q.markdown);
+
+        card.appendChild(h2);
+        card.appendChild(bodyDiv);
+        qContainer.appendChild(card);
+      });
+
+      const appContainer = document.getElementById("appendix-container");
+      (doc.appendixSections || []).forEach((sec) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+
+        const h2 = document.createElement("h2");
+        h2.className = "q-heading";
+        h2.id = sec.anchor;
+        h2.textContent = sec.title;
+
+        const bodyDiv = document.createElement("div");
+        renderMarkdownInto(bodyDiv, sec.markdown);
+
+        card.appendChild(h2);
+        card.appendChild(bodyDiv);
+        appContainer.appendChild(card);
+      });
+
+      // Question filter inside the lesson
+      const qFilter = document.getElementById("q-filter");
+      const qCards = Array.from(qContainer.querySelectorAll(".question-card"));
+      const qCount = document.getElementById("q-count");
+      qFilter.addEventListener("input", () => {
+        const val = qFilter.value.trim().toLowerCase();
+        let shown = 0;
+        qCards.forEach((c) => {
+          const ok = !val || (c.getAttribute("data-q-search") || "").includes(val);
+          c.style.display = ok ? "" : "none";
+          if (ok) shown += 1;
+        });
+        qCount.textContent = `${shown} Question${shown === 1 ? "" : "s"}`;
+      });
+
+      const articleEl = document.getElementById("lesson-article");
+      await renderDiagramsAndMath(articleEl);
+
+      // Scroll to hash anchor if present
+      if (window.location.hash) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
+    }
+
+    async function renderRoute() {
+      try {
+        if (!manifestCache) {
+          const res = await fetch("./lessons.json");
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading lessons.json`);
+          manifestCache = await res.json();
+        }
+        const params = new URLSearchParams(window.location.search);
+        const tp = params.get("tp");
+        if (tp) {
+          await renderLesson(manifestCache, tp);
+        } else {
+          renderHome(manifestCache);
+        }
+      } catch (err) {
+        const isFileProto = window.location.protocol === "file:";
+        appEl.innerHTML = `
+          <div class="panel">
+            <div class="error-box">
+              <h2>Could Not Load JSON Data</h2>
+              <p><strong>Error:</strong> ${escapeHtml(err.message)}</p>
+              ${isFileProto ? `<p>Browsers block <code>fetch('./lessons.json')</code> over <code>file://</code>. Run a local server (<code>python -m http.server 8000</code>) or view it deployed on GitHub Pages (<code>https://lab.khornvictor.com/</code>).</p>` : ""}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function navigateTo(tpCode) {
+      const url = tpCode ? `?tp=${encodeURIComponent(tpCode)}` : "./";
+      window.history.pushState({ tp: tpCode }, "", url);
+      window.scrollTo({ top: 0 });
+      renderRoute();
+    }
+
+    brandLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateTo(null);
     });
-  });
-</script>
+
+    window.addEventListener("popstate", () => {
+      renderRoute();
+    });
+
+    renderRoute();
+  </script>
+</body>
+</html>

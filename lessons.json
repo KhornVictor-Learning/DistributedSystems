@@ -1,0 +1,187 @@
+{
+  "course": "Distributed Systems",
+  "institution": "Institute of Technology of Cambodia (ITC / Techno)",
+  "class": "I4-GIC-A / Semester 1",
+  "lecturer": "Khem Thay",
+  "lessons": [
+    {
+      "id": "TP01",
+      "code": "TP01",
+      "tpNumber": 1,
+      "title": "Distributed Systems — Practical Work 01 (TP01)",
+      "subtitle": "Chapter 1: Characterization of Distributed Systems",
+      "chapter": "Chapter 1: Characterization of Distributed Systems",
+      "chapterDir": "C1-Charaterization of Distributed Systems",
+      "sourceMd": "C1-Charaterization of Distributed Systems/TP01.md",
+      "jsonPath": "C1-Charaterization of Distributed Systems/TP01.json",
+      "metadata": {
+        "Institution": "Institute of Technology of Cambodia (ITC / Techno)",
+        "Department": "Information and Communication Engineering (GIC)",
+        "Class": "I4-GIC-A / Semester 1",
+        "Course": "Distributed Systems",
+        "Lecturer": "Khem Thay",
+        "Primary Source": "Lecture Slide Deck `C01.pdf` (*Characterization of Distributed Systems*)",
+        "Reference Textbook": "Coulouris, Dollimore, Kindberg, and Blair — *Distributed Systems: Concepts and Design (5th Edition)*, Addison-Wesley, Chapter 1"
+      },
+      "stats": {
+        "questionCount": 6,
+        "mermaidCount": 1,
+        "imageCount": 0,
+        "lineCount": 516
+      },
+      "questionTitles": [
+        "Question 1: Server-to-Server Request Forwarding",
+        "Question 2: Peer-to-Peer Computing & Example",
+        "Question 3: Client-Server Program between Web Browser and Web Server",
+        "Question 4: The 2 Alternative Ways for Byte Ordering of Integers",
+        "Question 5: Real-World Example of Each Transparency (8 Forms)",
+        "Question 6: Functional and Nonfunctional Properties of a System with Examples (QoS)"
+      ]
+    },
+    {
+      "id": "TP02",
+      "code": "TP02",
+      "tpNumber": 2,
+      "title": "Distributed Systems — Practical Work 02 (TP02)",
+      "subtitle": "Chapter 1: Characterization of Distributed Systems",
+      "chapter": "Chapter 1: Characterization of Distributed Systems",
+      "chapterDir": "C1-Charaterization of Distributed Systems",
+      "sourceMd": "C1-Charaterization of Distributed Systems/TP02.md",
+      "jsonPath": "C1-Charaterization of Distributed Systems/TP02.json",
+      "metadata": {
+        "Institution": "Institute of Technology of Cambodia (ITC / Techno)",
+        "Department": "Information and Communication Engineering (GIC)",
+        "Class": "I4-GIC-A / Semester 1",
+        "Course": "Distributed Systems",
+        "Lecturer": "Khem Thay",
+        "Primary Source": "Lecture Slide Deck `C01.pdf` (*Characterization of Distributed Systems*)",
+        "Reference Textbook": "Coulouris, Dollimore, Kindberg, and Blair — *Distributed Systems: Concepts and Design (5th Edition)*, Addison-Wesley (2012), Chapter 1: *Characterization of Distributed Systems*"
+      },
+      "stats": {
+        "questionCount": 11,
+        "mermaidCount": 14,
+        "imageCount": 0,
+        "lineCount": 1026
+      },
+      "questionTitles": [
+        "Question 1: Shared Hardware, Data, and Software Resources",
+        "Question 2: Clock Synchronization (Local Network & Internet)",
+        "Question 3: Ubiquitous Computing & Wireless Service Discovery in a Restaurant",
+        "Question 4: Cloud Computing vs. Traditional Client-Server Computing",
+        "Question 5: World Wide Web as Distributed System (HTML, URLs, HTTP)",
+        "Question 6: Openness vs. Heterogeneity in Distributed Systems",
+        "Question 7: Access Control, Authentication, and Confidentiality in BLOB Objects",
+        "Question 8: Software Component Failures in Remote Method Invocation",
+        "Question 9: Resource Migration and Evaluation of Request Multicasting",
+        "Question 10: URL Definition and Categories of Web Resources",
+        "Question 11: HTTP URL Anatomy, Component Delimiters, and Location Transparency Analysis"
+      ]
+    },
+    {
+      "id": "TP03",
+      "code": "TP03",
+      "tpNumber": 3,
+      "title": "Chapter 2: System Models — TP 3 Lab Report",
+      "subtitle": "",
+      "chapter": "Chapter 2 — System Models",
+      "chapterDir": "C2-System model",
+      "sourceMd": "C2-System model/TP3.md",
+      "jsonPath": "C2-System model/TP03.json",
+      "metadata": {
+        "Course": "Distributed Systems (I4-GIC-A / I4-GIC-S1)",
+        "Institution": "Institute of Technology of Cambodia (ITC / Techno)",
+        "Topic": "Chapter 2 — System Models",
+        "Reference": "Coulouris et al., *Distributed Systems: Concepts and Design*"
+      },
+      "stats": {
+        "questionCount": 8,
+        "mermaidCount": 6,
+        "imageCount": 0,
+        "lineCount": 368
+      },
+      "questionTitles": [
+        "Question 1: Remote Desktop Concept and Examples",
+        "Question 2: Semaphores in OS and Database",
+        "Question 3: Emergence of Modern Computing Paradigms",
+        "Question 4: How BitTorrent Works",
+        "Question 5: Advantages of Peer-to-Peer over Client-Server",
+        "Question 6: Which is More Complex: Client-Server or Peer-to-Peer?",
+        "Question 7: Are Multiple Servers and a Computer Cluster the Same?",
+        "Question 8: Proxy Servers"
+      ]
+    },
+    {
+      "id": "TP04",
+      "code": "TP04",
+      "tpNumber": 4,
+      "title": "Chapter 2: System Models — TP 04 Lab Report",
+      "subtitle": "",
+      "chapter": "Chapter 2 — System Models (TP04)",
+      "chapterDir": "C2-System model",
+      "sourceMd": "C2-System model/StudyGuide.md",
+      "jsonPath": "C2-System model/TP04.json",
+      "metadata": {
+        "Course": "Distributed Systems (I4-GIC-A / I4-GIC-S1)",
+        "Institution": "Institute of Technology of Cambodia (ITC / Techno)",
+        "Topic": "Chapter 2 — System Models (TP04)",
+        "Primary Source": "C2-System model/StudyGuide.md & TP04.pdf",
+        "Reference": "Coulouris et al., *Distributed Systems: Concepts and Design (5th Ed.)*, Chapter 2"
+      },
+      "stats": {
+        "questionCount": 9,
+        "mermaidCount": 0,
+        "imageCount": 0,
+        "lineCount": 140
+      },
+      "questionTitles": [
+        "Question 1: Comparison – Centralized, Decentralized, and Distributed systems.",
+        "Question 2: Problems with direct coupling in remote invocation & advantages of space/time uncoupling.",
+        "Question 3: Client-server architecture of major Internet applications (Web, Email, Netnews).",
+        "Question 4: Concurrency in Search Engines: Index Queries vs. Web Crawlers.",
+        "Question 5: P2P Desktop Computers: Availability, Security, and Replication.",
+        "Question 6: Local resources vulnerable to untrusted mobile code.",
+        "Question 7: Why is setting a guaranteed response time bound generally impossible for a simple server?",
+        "Question 8: Why NTP gives no guaranteed bound for clock differences.",
+        "Question 9: Security threats on the Internet (Processes, Channels, DoS)."
+      ]
+    },
+    {
+      "id": "TP05",
+      "code": "TP05",
+      "tpNumber": 5,
+      "title": "Distributed Systems — Practical Work 05 (TP05)",
+      "subtitle": "Chapter 3: Networking and Internetworking",
+      "chapter": "Chapter 3: Networking and Internetworking",
+      "chapterDir": "C3-Networking and Internetworking",
+      "sourceMd": "C3-Networking and Internetworking/TP5.md",
+      "jsonPath": "C3-Networking and Internetworking/TP05.json",
+      "metadata": {
+        "Institution": "Institute of Technology of Cambodia (ITC / Techno)",
+        "Department": "Information and Communication Engineering (GIC)",
+        "Class": "I4-GIC-A / Semester 1",
+        "Course": "Distributed Systems",
+        "Lecturer": "Khem Thay",
+        "Primary Source": "Lecture Slide Deck `C03.pdf` (*Networking and Internetworking*) & `C02.pdf` (*System Models*)",
+        "Reference Textbook": "Coulouris, Dollimore, Kindberg, and Blair — *Distributed Systems: Concepts and Design (5th Edition)*, Addison-Wesley (2012)"
+      },
+      "stats": {
+        "questionCount": 10,
+        "mermaidCount": 10,
+        "imageCount": 27,
+        "lineCount": 712
+      },
+      "questionTitles": [
+        "Question 1: What is a Gateway?",
+        "Question 2: Explain the Main 5 Cryptographic Techniques in Detail",
+        "Question 3: Explain the Differences Between Public and Private IP Addresses",
+        "Question 4: What are the Differences Between Telnet and SSH?",
+        "Question 5: Explain VPNs in Detail",
+        "Question 6: How Does the Internet Routing Scheme Deal with Scalability?",
+        "Question 7: What is the Task of an Ethernet Switch? Explain in Detail",
+        "Question 8: How Can We Be Sure No Two Computers on the Internet Have the Same IP Address?",
+        "Question 9: Best Technique to Calculate Message Transmission Time and Procedure",
+        "Question 10: Main Types of Internet Security Threats"
+      ]
+    }
+  ]
+}
