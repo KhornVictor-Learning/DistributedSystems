@@ -4,8 +4,8 @@
 
 title: "Distributed Systems — TP Lab Notes"
 description: "I4-GIC-A / S1 (ITC / Techno) — Jekyll-powered HTML portal for Distributed Systems Practical Labs (TPs)"
-url: "https://khornvictor-learning.github.io"
-baseurl: "/DistributedSystems"
+url: "https://lab.khornvictor.com"
+baseurl: ""
 
 # Markdown & Syntax Highlighting (GitHub Pages compatible)
 markdown: kramdown
@@ -47,6 +47,7 @@ exclude:
   - "*.ppt"
   - "*.zip"
   - "*.tar.gz"
+  - image.png
   - Gemfile
   - Gemfile.lock
   - .gitignore
