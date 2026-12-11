@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ site.description }}" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #f1f5f9;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-muted: #1e293b;
+      --border: #273244;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --code-bg: #1e293b;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand:hover { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-pill {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .container {
+      max-width: 1000px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .page-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .markdown-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow);
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .markdown-body { padding: 1.25rem 1rem; }
+    }
+
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 {
+      margin-top: 1.6em;
+      margin-bottom: 0.6em;
+      line-height: 1.3;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .markdown-body h1:first-child { margin-top: 0; }
+
+    .markdown-body h1,
+    .markdown-body h2 {
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .markdown-body a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .markdown-body a:hover { text-decoration: underline; }
+
+    .markdown-body blockquote {
+      margin: 1rem 0;
+      padding: 0.75rem 1.1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-muted);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .markdown-body blockquote p:last-child { margin-bottom: 0; }
+
+    .markdown-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 5px;
+    }
+
+    .markdown-body pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.88em;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: var(--surface-muted);
+      font-weight: 600;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0.75rem 0;
+    }
+
+    .markdown-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    pre.mermaid {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    mjx-container {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .footer {
+      max-width: 1000px;
+      margin: 0 auto 2rem;
+      padding: 0 1.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ds-theme");
+      if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEscapes: true
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">Distributed Systems — TP Labs</a>
+      <nav class="nav-links" aria-label="TP Lab Navigation">
+        <a class="nav-pill{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}" href="{{ '/' | relative_url }}">Home</a>
+        {% assign sorted_pages = site.pages | sort: "name" %}
+        {% for p in sorted_pages %}
+          {% assign prefix = p.name | slice: 0, 2 %}
+          {% assign ext = p.name | slice: -3, 3 %}
+          {% if prefix == "TP" and ext == ".md" %}
+            <a class="nav-pill{% if page.url == p.url %} active{% endif %}" href="{{ p.url | replace: ' ', '%20' | relative_url }}">{{ p.name | remove: ".md" }}</a>
+          {% endif %}
+        {% endfor %}
+        <button class="theme-btn" type="button" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% unless page.url == '/' or page.url == '/index.html' %}
+      <div class="page-meta-bar">
+        <a class="back-link" href="{{ '/' | relative_url }}">&larr; All TP Lessons</a>
+        <span>Source: <code>{{ page.path }}</code></span>
+      </div>
+    {% endunless %}
+
+    <article class="markdown-body">
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="footer">
+    Institute of Technology of Cambodia (ITC) &middot; I4-GIC-A / S1 &middot; Distributed Systems &middot; Built with Jekyll
+  </footer>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Theme toggle button
+      const toggleBtn = document.getElementById("theme-toggle");
+      if (toggleBtn) {
+        const updateLabel = () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          toggleBtn.textContent = isDark ? "Light" : "Dark";
+        };
+        updateLabel();
+        toggleBtn.addEventListener("click", () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          const next = isDark ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("ds-theme", next);
+          updateLabel();
+        });
+      }
+
+      // 1. Convert Kramdown <script type="math/tex"> tags to MathJax 3 delimiters
+      document.querySelectorAll('script[type^="math/tex"]').forEach((script) => {
+        const isDisplay = script.type.includes("mode=display");
+        const span = document.createElement(isDisplay ? "div" : "span");
+        span.textContent = isDisplay ? `\\[${script.textContent}\\]` : `\\(${script.textContent}\\)`;
+        script.replaceWith(span);
+      });
+
+      // 2. Restore any underscores inside $...$ that Kramdown turned into <em>...</em>
+      document.querySelectorAll(".markdown-body p, .markdown-body li, .markdown-body td, .markdown-body th, .markdown-body blockquote").forEach((el) => {
+        if (!el.textContent.includes("$") || !el.querySelector("em")) return;
+        let html = el.innerHTML;
+        let prev;
+        const pattern = /(\$[^$\n]*?)<em>([^<\n]+?)<\/em>([^$\n]*?\$)/g;
+        do {
+          prev = html;
+          html = html.replace(pattern, "$1_$2_$3");
+        } while (html !== prev);
+        if (html !== el.innerHTML) {
+          el.innerHTML = html;
+        }
+      });
+
+      // 3. Transform Jekyll/Rouge mermaid code blocks into <pre class="mermaid">
+      const mermaidContainers = new Set();
+      document.querySelectorAll("div.language-mermaid, pre > code.language-mermaid").forEach((node) => {
+        const target = node.classList.contains("language-mermaid") && node.tagName === "DIV"
+          ? node
+          : node.parentElement;
+        if (!target || mermaidContainers.has(target)) return;
+        mermaidContainers.add(target);
+        const pre = document.createElement("pre");
+        pre.className = "mermaid";
+        pre.textContent = node.textContent.trim();
+        target.replaceWith(pre);
+      });
+
+      mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+      if (mermaidContainers.size > 0) {
+        await mermaid.run({ querySelector: "pre.mermaid" });
+      }
+
+      // 4. Trigger MathJax 3 typesetting after DOM cleanup
+      if (window.MathJax && window.MathJax.startup) {
+        await window.MathJax.startup.promise;
+        await window.MathJax.typesetPromise();
+      }
+    });
+  </script>
+</body>
+</html>

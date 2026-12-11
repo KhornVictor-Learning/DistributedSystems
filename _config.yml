@@ -1,0 +1,52 @@
+# ==============================================================================
+# Jekyll / GitHub Pages Configuration for Distributed Systems Course
+# ==============================================================================
+
+title: "Distributed Systems — TP Lab Notes"
+description: "I4-GIC-A / S1 (ITC / Techno) — Jekyll-powered HTML portal for Distributed Systems Practical Labs (TPs)"
+url: "https://khornvictor-learning.github.io"
+baseurl: "/DistributedSystems"
+
+# Markdown & Syntax Highlighting (GitHub Pages compatible)
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  math_engine: mathjax
+
+# Native GitHub Pages plugins (transforms all .md files without front matter)
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+
+optional_front_matter:
+  enabled: true
+
+relative_links:
+  enabled: true
+  collections: true
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+  collections: true
+
+# Apply the custom layout (with Mermaid & MathJax support) to all pages
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+# Exclude non-web binaries and build metadata from site output
+exclude:
+  - "*.pdf"
+  - "*.pptx"
+  - "*.ppt"
+  - "*.zip"
+  - "*.tar.gz"
+  - Gemfile
+  - Gemfile.lock
+  - .gitignore

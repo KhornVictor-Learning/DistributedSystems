@@ -1,0 +1,193 @@
+---
+layout: default
+title: Home — TP Labs
+---
+
+<style>
+  .hero {
+    padding: 1.5rem 1.75rem;
+    border-radius: 12px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero h1 {
+    margin: 0 0 0.4rem;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .hero p {
+    margin: 0.35rem 0 0;
+    color: var(--text-muted);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .filter-input {
+    flex: 1 1 260px;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .filter-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .tp-count {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .tp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .tp-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    text-decoration: none !important;
+    color: var(--text) !important;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .tp-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .tp-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .tp-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .tp-chapter {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .tp-action {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+</style>
+
+<section class="hero">
+  <h1>Distributed Systems — Practical Labs (TP)</h1>
+  <p>
+    <strong>Institution:</strong> Institute of Technology of Cambodia (ITC / Techno) &middot;
+    <strong>Class:</strong> I4-GIC-A / S1 &middot;
+    <strong>Lecturer:</strong> Khem Thay
+  </p>
+  <p>
+    All Markdown lessons in this repository are transformed to HTML by <strong>Jekyll</strong>.
+    This main index links strictly to the practical lab reports (<code>TP*.md</code>).
+  </p>
+</section>
+
+{% assign sorted_pages = site.pages | sort: "name" %}
+{% assign tp_total = 0 %}
+{% for p in sorted_pages %}
+  {% assign prefix = p.name | slice: 0, 2 %}
+  {% assign ext = p.name | slice: -3, 3 %}
+  {% if prefix == "TP" and ext == ".md" %}
+    {% assign tp_total = tp_total | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+<div class="filter-bar">
+  <input
+    class="filter-input"
+    type="search"
+    id="tp-search"
+    placeholder="Filter TP labs by number, title, or chapter..."
+    aria-label="Filter TP labs"
+  />
+  <span class="tp-count" id="tp-count">{{ tp_total }} TP Lab Pages</span>
+</div>
+
+<div class="tp-grid" id="tp-grid">
+  {% for p in sorted_pages %}
+    {% assign prefix = p.name | slice: 0, 2 %}
+    {% assign ext = p.name | slice: -3, 3 %}
+    {% if prefix == "TP" and ext == ".md" %}
+      {% assign path_parts = p.path | split: "/" %}
+      {% if path_parts.size > 1 %}
+        {% assign chapter_name = path_parts[0] %}
+      {% else %}
+        {% assign chapter_name = "General" %}
+      {% endif %}
+      <a
+        class="tp-card"
+        href="{{ p.url | replace: ' ', '%20' | relative_url }}"
+        data-search="{{ p.name | downcase }} {{ p.title | downcase }} {{ chapter_name | downcase }}"
+      >
+        <div>
+          <span class="tp-badge">{{ p.name | remove: ".md" }}</span>
+          <h2 class="tp-title">{{ p.title | default: p.name }}</h2>
+          <p class="tp-chapter">{{ chapter_name }}</p>
+        </div>
+        <span class="tp-action">Open HTML Lesson &rarr;</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("tp-search");
+    const cards = Array.from(document.querySelectorAll("#tp-grid .tp-card"));
+    const counter = document.getElementById("tp-count");
+    if (!input || !counter) return;
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const hay = card.getAttribute("data-search") || "";
+        const show = !q || hay.includes(q);
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      counter.textContent = `${visible} TP Lab Page${visible === 1 ? "" : "s"}`;
+    });
+  });
+</script>
